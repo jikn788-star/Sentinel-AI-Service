@@ -1,0 +1,42 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+
+# Sensitive inputs (real data, authorizations, contracts, credentials)
+inputs/
+docs/inputs/
+
+# Build outputs
+**/target/
+**/node_modules/
+**/dist/
+**/build/
+**/.venv/
+**/__pycache__/
+*.pyc
+*.class
+*.jar
+
+# Test/coverage outputs
+**/coverage/
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/playwright-report/
+**/test-results/
+
+# IDE/OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs and local overrides
+*.log
+logs/
+docker-compose.override.yml
