@@ -61,6 +61,27 @@
 
 审批记录：`docs/b00/16_B00审批记录.md`。
 
+## 3.2 B01 技术与范围决策（2026-12-18）
+
+| 编号 | 决策 | 状态 |
+|---|---|---|
+| D-013 | 业务后端采用 Spring Boot 3.5.16 + Spring Modulith 1.4.14 + ArchUnit 1.5.1；Maven Wrapper 固定 Maven 3.9.11 | 已执行并验证 |
+| D-014 | 前端采用 React 19.3.1、TypeScript 5.9.3、Vite 8.4.4、Ant Design 6.7.4；Tailwind CSS 3.4.17 并关闭 preflight 以避免与 Ant Design 冲突 | 已执行并验证 |
+| D-015 | 前端包管理采用 pnpm 12.29.0（Corepack，`packageManager` 字段）；根 `pnpm-lock.yaml` 锁定；CI 使用 `--frozen-lockfile` | 已执行并验证 |
+| D-016 | AI Runtime 采用 FastAPI 0.168.3、Pydantic 2.14.4、Uvicorn 0.58.0；`requirements.lock` / `requirements-dev.lock` 精确锁定 | 已执行并验证 |
+| D-017 | 本地默认 `dev` profile 依赖 Compose PostgreSQL；`nodb` profile 仅用于无数据库骨架冒烟，不用于替代数据库验收 | 已执行并验证 |
+| D-018 | Compose 项目名 `sentinel-ai-service-dev`；独立网络与命名卷；默认仅启动 PostgreSQL/Redis，`full` profile 额外构建三应用容器；未复用主机 Redis 3.0.504 | 已执行并验证 |
+| D-019 | B01 为验证启动 Docker Desktop；仅操作本项目容器/卷，未删除/修改既有容器、卷或数据库 | 已执行并记录 |
+| D-020 | CI 默认采用 GitHub Actions（`.github/workflows/ci.yml`）；本地等价命令全部通过；远程仓库已提供（`https://github.com/jikn788-star/Sentinel-AI-Service.git`），远端流水线待首次推送运行并记录 | 配置完成；远端待验证 |
+| D-021 | B01 自检通过，等待人工验收；B02 未开始；B01 变更暂不提交 Git（用户仅明确要求 B00 基线提交） | 已被 D-023/D-024 取代 |
+| D-022 | TypeScript 7.0.2 与 typescript-eslint 8.76.0 不兼容，锁定 TypeScript 5.9.3；Ant Design 6 的弃用 API 已调整（`Space orientation`、`Alert title`） | 已执行并验证 |
+| D-023 | **B01 有条件通过（2026-12-18），批准进入 B02**；远端 CI 保持 NOT RUN 直至实际运行；Maven 全量 SCA 纳入 B02 验收前必做（TD-002）；Python TestClient/httpx 警告登记技术债务（TD-001） | 已确认 |
+| D-024 | B01 收尾：移除仓库可配置文件中默认数据库密码，Compose 通过环境变量强制提供 `.env`（忽略提交）；清理/扫描敏感信息；基线提交信息 `feat(b01): initialize engineering foundation`；创建 annotated tag `v0.0.1-b01`；保持 `v0.0.0-b00` 不动 | 已执行（提交/tag 证据见 `B01_APPROVAL_RECORD.md`） |
+| D-025 | 远端仓库地址：`https://github.com/jikn788-star/Sentinel-AI-Service.git`；推送 `main` 与标签后以实际 GitHub Actions 结果更新 BLK-012/TEST_REPORT | 待推送后记录 |
+| D-026 | Maven 全量第三方漏洞/许可证 SCA 纳入 B02-H 验收前必做；记录工具、版本、扫描时间、发现项及处置结果 | 必做（B02） |
+| D-027 | Python TestClient/httpx 弃用警告按 `TECH_DEBT.md` TD-001 处理：先评估 `httpx2` 兼容方案，不盲目升级；B03 前形成结论 | 已登记（B02 期间评估） |
+| D-028 | B02 按 B02-A—H 顺序执行；新增 Merchant 领域前先完成与 DDD/ADR 的影响分析并新建/修订 ADR，不覆盖 B00/B01 历史设计；B02 不提前实现 B03+ 范围 | 已确认 |
+
 ## 4. 决策规则
 
 - 新决策写入本文件；架构决策另建/更新 ADR。

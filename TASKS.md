@@ -1,43 +1,42 @@
 # TASKS — 当前任务
 
 - 更新：2026-12-18
-- 当前批次：B00（项目立项及需求确认）
-- 状态：文档已完成，等待人工确认
+- 当前批次：B02（B02-A — B02-H）
+- 状态：B01 有条件通过（2026-12-18）；B02 已批准，准备执行
+- 下一批次：B03（B02 完成并验收前不启动）
 
-## B00 任务
+## B00（已完成，有历史记录）
 
-- [x] B00-T01 新项目立项文档 → `docs/b00/01_项目立项书.md`
-- [x] B00-T02 产品总体 PRD（含 AI-013）→ `docs/b00/02_产品总体PRD.md`
-- [x] B00-T03 技术总体架构 → `docs/b00/03_技术总体架构.md`
-- [x] B00-T04 DDD 领域划分 → `docs/b00/04_DDD领域划分.md`
-- [x] B00-T05 技术选型 ADR-001—015 → `docs/b00/05_技术选型与ADR索引.md`、`docs/adr/`
-- [x] B00-T06 数据安全设计 → `docs/b00/06_数据安全设计.md`
-- [x] B00-T07 B00—B19 任务清单 → `docs/b00/07_B00-B19任务清单.md`
-- [x] B00-T08 批次依赖关系 → `docs/b00/08_批次依赖关系.md`
-- [x] B00-T09 批次交付物清单 → `docs/b00/09_批次交付物清单.md`
-- [x] B00-T10 批次验收标准 → `docs/b00/10_批次验收标准.md`
-- [x] B00-T11 工程目录设计 → `docs/b00/11_工程目录设计.md`
-- [x] B00-T12 独立开发环境规划 → `docs/b00/12_开发环境规划.md`
-- [x] B00-T13 AGENTS.md → `AGENTS.md`
-- [x] B00-T14 缺口及阻塞清单 → `docs/b00/13_缺口与阻塞清单.md`、`BLOCKERS.md`
-- [x] B00-T15 B00 文档验收与一致性检查 → `docs/b00/14_B00验收报告.md`
-- [x] B00-T16 人工确认 → 2026-12-18 **B00 有条件通过，批准进入 B01**；记录见 `docs/b00/16_B00审批记录.md`
-- [x] B00 收尾：文档基线提交、Git Tag `v0.0.0-b00`、更新 PROGRESS/DECISIONS/CHANGELOG
+- [x] B00-T01—T16 全部交付与人工确认
+- [x] B00 文档基线提交 `380a2ab`，创建标签 `v0.0.0-b00`
+- 记录：`docs/b00/16_B00审批记录.md`、`docs/b00/14_B00验收报告.md`（原始记录保留）
 
-## 当前批次（已批准，B01 全新工程初始化）
+## B01（有条件通过，基线已封版）
 
-B01 任务以 `docs/b00/07_B00-B19任务清单.md` 为准，包括：
+- [x] B01-T01 工程目录与治理配置（`.gitignore`、`.editorconfig`、`.gitattributes`、`.dockerignore`）
+- [x] B01-T02 React 19 + TypeScript + Vite + Ant Design 前端骨架（`apps/web`）
+- [x] B01-T03 Java 21 + Spring Boot 3.5.16 业务后端骨架（`services/business-api`）
+- [x] B01-T04 Python 3.12 + FastAPI AI Runtime 骨架（`services/ai-runtime`）
+- [x] B01-T05 OpenAPI 3.1 公共契约（`packages/contracts`）
+- [x] B01-T06 Docker Compose 独立环境（PG 17 + pgvector、Redis；full profile 应用容器）
+- [x] B01-T07 GitHub Actions CI 配置（`.github/workflows/ci.yml`；本地等价命令通过；远端未执行）
+- [x] B01-T08 Flyway 基线 + PostgreSQL 17/pgvector 验证（Testcontainers 与 Compose 实库）
+- [x] B01-T09 测试与质量基线（JUnit 5、Spring Modulith、ArchUnit、Vitest、Playwright、pytest）
+- [x] B01-T10 依赖兼容性验证与版本锁定（详见 `docs/batches/B01/B01_DEPENDENCY_LOCK.md`）
+- [x] B01-T11 B01 测试/部署/验收文档（`docs/batches/B01/*`、`TEST_REPORT.md`）
+- [x] B01-T12 人工验收 → 2026-12-18 **B01 有条件通过，批准进入 B02**；见 `docs/batches/B01/B01_APPROVAL_RECORD.md`
+- [x] B01-T13 收尾：敏感信息清理/扫描、`.gitignore` 检查、基线提交、标签 `v0.0.1-b01`、保留 `v0.0.0-b00`
+- 未执行项：远端 GitHub Actions 运行、Maven 全量 SCA（TD-002）；均已登记
 
-- B01-T01 工程目录与治理配置
-- B01-T02 React 前端骨架
-- B01-T03 Java 业务后端骨架
-- B01-T04 Python AI Runtime 骨架
-- B01-T05 OpenAPI 基础契约
-- B01-T06 Docker Compose 独立环境与验证
-- B01-T07 CI
-- B01-T08 Flyway 基线迁移与 pgvector 验证（环境可用时）
-- B01-T09 测试基线
-- B01-T10 依赖兼容性验证与版本锁定
-- B01-T11 B01 测试/部署/验收报告
+## B02（已批准，按 B02-A — B02-H 执行）
 
-> B00 已获有条件通过并授权进入 B01；B01 执行中不实现 B02 及后续批次功能。
+- [ ] B02-A 领域模型、数据库 ERD、业务规则、OpenAPI 契约（含 Merchant 影响分析/ADR）
+- [ ] B02-B 企业租户、Tenant Context、数据隔离、PostgreSQL RLS
+- [ ] B02-C 身份认证、密码安全、Token 刷新、会话管理、登录安全
+- [ ] B02-D 组织架构、部门、团队、岗位、企业成员
+- [ ] B02-E 角色权限、RBAC、数据范围及授权校验
+- [ ] B02-F 商家、店铺、店铺分组、人员及团队授权
+- [ ] B02-G 管理后台、页面交互、权限控制及审计日志
+- [ ] B02-H 综合测试、安全测试、Maven 全量 SCA、Docker 部署及阶段验收
+
+> B02 任务必须按 A→H 顺序推进，每个子批次完成后测试/代码审查并记录实际状态；不进入 B03。

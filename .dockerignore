@@ -1,0 +1,14 @@
+.git
+.gitignore
+.github
+docs
+inputs
+**/node_modules
+**/dist
+**/target
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/playwright-report
+**/test-results
+*.log

@@ -18,6 +18,8 @@ docs/inputs/
 **/build/
 **/.venv/
 **/__pycache__/
+**/*.egg-info/
+**/.eggs/
 *.pyc
 *.class
 *.jar

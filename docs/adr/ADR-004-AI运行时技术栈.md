@@ -34,3 +34,10 @@ AI Runtime 需要快速迭代表模型适配、RAG、Prompt 实验、评估与�
 ## 验证
 
 B01：服务启动、健康检查、单测；B03：Mock Provider 与 OpenAI 兼容适配器契约测试；B04：检索评估；B05：实验室与回归。
+
+## B01 版本锁定记录（2026-12-18）
+
+- Python 3.12.13；FastAPI 0.168.3；Starlette 1.10.0；Uvicorn 0.58.0；Pydantic 2.14.4；pydantic-settings 2.16.4。
+- 测试/工具：pytest 9.2.0；httpx 0.29.0；openapi-spec-validator 0.9.0；PyYAML 6.0.5。
+- 锁定文件：`services/ai-runtime/requirements.lock`、`requirements-dev.lock`（exact pins）。
+- 验证：`pytest` 4 passed；本地 uvicorn 健康接口 200；full Docker 镜像构建与运行通过。TestClient 的 httpx 弃用警告为已知非阻塞提示。

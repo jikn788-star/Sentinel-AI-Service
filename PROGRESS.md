@@ -1,54 +1,55 @@
 # PROGRESS — 当前进度
 
 - 更新：2026-12-18
-- 当前批次：B00 收尾完成；B01 已获批准（尚未开始工程代码）
-- 当前状态：**B00 有条件通过（2026-12-18）；B01 已批准进入**
-- 仓库状态：独立 Git 仓库 `D:\Sentinel-AI-Service`（main）；B00 文档基线已提交并打标签 `v0.0.0-b00`；尚无应用代码
+- 当前批次：B02（B02-A — B02-H）；B01 基线已完成
+- 当前状态：**B01 有条件通过（2026-12-18）；B02 已批准，准备执行**
+- 仓库状态：独立 Git 仓库 `D:\Sentinel-AI-Service`（main）；B00 基线 `380a2ab` + 标签 `v0.0.0-b00`；B01 基线提交 + 标签 `v0.0.1-b01`；远端仓库 `https://github.com/jikn788-star/Sentinel-AI-Service.git`
+- 当前运行环境：Compose PostgreSQL 17 + pgvector、Redis 7.4.12 保留运行；业务/AI/Web 应用容器验证后已停止
 
 ## 1. 批次进度
 
 | 批次 | 状态 | 说明 |
 |---|---|---|
-| B00 | 有条件通过（2026-12-18） | 14 项交付物 + 验收报告 + 待确认事项；审批记录见 `docs/b00/16_B00审批记录.md`；基线标签 `v0.0.0-b00` |
-| B01 | 已批准，待开始 | 按任务清单初始化 Monorepo 工程基础设施；不实现 B02+ 业务功能 |
-| B02—B19 | 未开始 | 不继承任何旧研发状态 |
+| B00 | 有条件通过（2026-12-18） | 14 项交付物、验收与审批记录齐全；标签 `v0.0.0-b00` |
+| B01 | 有条件通过（2026-12-18） | 已提交并打标签 `v0.0.1-b01`；Monorepo、三服务骨架、契约、Compose、CI、测试、依赖锁定、full Docker 验证 |
+| B02 | 已批准，准备执行 | B02-A—H：认证、租户、组织、成员、权限、商家/店铺/授权、管理后台、安全与 SCA |
+| B03—B19 | 未开始 | 不继承旧研发状态；不提前实现 |
 
-## 2. B00 交付物完成情况
+## 2. B01 完成情况
 
-| 交付物 | 状态 | 文件 |
+| 任务 | 状态 | 证据 |
 |---|---|---|
-| 立项书 | 完成（待确认） | `docs/b00/01_项目立项书.md` |
-| 产品总体 PRD | 完成（待确认） | `docs/b00/02_产品总体PRD.md` |
-| 技术总体架构 | 完成（待确认） | `docs/b00/03_技术总体架构.md` |
-| DDD 领域划分 | 完成（待确认） | `docs/b00/04_DDD领域划分.md` |
-| 技术选型 ADR | 完成（待确认） | `docs/b00/05_技术选型与ADR索引.md`、`docs/adr/` |
-| 数据安全设计 | 完成（待确认） | `docs/b00/06_数据安全设计.md` |
-| B00—B19 任务清单 | 完成（待确认） | `docs/b00/07_B00-B19任务清单.md` |
-| 批次依赖关系 | 完成（待确认） | `docs/b00/08_批次依赖关系.md` |
-| 批次交付物清单 | 完成（待确认） | `docs/b00/09_批次交付物清单.md` |
-| 批次验收标准 | 完成（待确认） | `docs/b00/10_批次验收标准.md` |
-| 工程目录设计 | 完成（待确认） | `docs/b00/11_工程目录设计.md` |
-| 开发环境规划 | 完成（待确认） | `docs/b00/12_开发环境规划.md` |
-| AGENTS.md | 完成（待确认） | `AGENTS.md` |
-| 缺口及阻塞清单 | 完成（待确认） | `docs/b00/13_缺口与阻塞清单.md` |
-| B00 验收/待确认 | 完成（待确认） | `docs/b00/14_B00验收报告.md`、`docs/b00/15_待确认事项.md` |
+| B01-T01 工程目录/治理配置 | 完成 | 仓库结构、`.gitignore`、`.editorconfig`、`.gitattributes` |
+| B01-T02 Web 骨架 | 完成 | `apps/web`；lint/test/build/E2E 通过 |
+| B01-T03 Java 业务后端骨架 | 完成 | `services/business-api`；`mvnw verify` 通过 |
+| B01-T04 AI Runtime 骨架 | 完成 | `services/ai-runtime`；pytest 4 passed |
+| B01-T05 公共契约 | 完成 | `packages/contracts/openapi/*.yaml`；验证 2 份通过 |
+| B01-T06 Compose 独立环境 | 完成 | PG 17.12 + vector 1.0.0 + Redis 7.4.12 healthy；full profile 通过 |
+| B01-T07 CI | 配置完成 | `.github/workflows/ci.yml`；本地等价流水线通过；远端未运行（BLK-012） |
+| B01-T08 Flyway/pgvector | 完成 | Testcontainers + Compose 实库均通过 |
+| B01-T09 测试与质量基线 | 完成 | JUnit/Modulith/ArchUnit/Vitest/Playwright/pytest |
+| B01-T10 版本锁定 | 完成 | 见 `docs/batches/B01/B01_DEPENDENCY_LOCK.md` |
+| B01-T11 部署/测试/验收文档 | 完成（待人工验收） | `docs/batches/B01/*`、`TEST_REPORT.md` |
 
 ## 3. 环境现状
 
-- Java 21.0.12.1、Maven 3.9.11、Node 22.23.1、Python 3.12.13、Git 2.53.0 可用。
-- Redis 3.0.504 在本机运行（PONG），版本旧且可能被其他项目使用；拟用独立 Redis 容器。
-- Docker CLI/Compose 存在，但守护进程不可用（`docker info` 连接失败；docker 服务 Stopped）。
-- 未发现本地 PostgreSQL 17 安装；pgvector 未就绪。
-- 详细见 `docs/b00/12_开发环境规划.md`、`BLOCKERS.md`。
+- Docker Desktop 已启动；`docker info` 正常（此前 BLK-001 已解除）。
+- Compose PostgreSQL 17.12 + pgvector 1.0.0：容器 `sentinel-b01-postgres` healthy，端口 `127.0.0.1:55432`。
+- Compose Redis 7.4.12：容器 `sentinel-b01-redis` healthy，端口 `127.0.0.1:56379`（独立实例，未复用主机 Redis 3.0.504）。
+- 应用容器 `sentinel-b01-web`、`sentinel-b01-business-api`、`sentinel-b01-ai-runtime` 已停止（验证完成）；PostgreSQL/Redis 保留。
+- 主机上原有的其他 `sentinel-*` 容器未做任何操作。
+- Java 21.0.12.1、Maven 3.9.11、Node 22.23.1、pnpm 12.29.0（Corepack）、Python 3.12.13。
 
 ## 4. 当前限制
 
-- B00 通过前不创建应用代码、工程脚手架、Compose 或数据库迁移。
-- 外部平台授权、模型密钥/预算、真实数据、法务材料等尚未提供；已登记到 `BLOCKERS.md`，不伪造。
-- 无任何 B01+ 功能完成，不写入或继承旧项目进度。
+- B02 业务模块尚未实现：认证、租户、组织、用户、权限、店铺、审计将在 B02 中完成。
+- 无真实平台授权、模型密钥/预算、真实业务数据；B01 未使用也无需这些输入。
+- GitHub Actions 尚未远端运行（BLK-012）；Maven 全量 SCA 待 CI/安全阶段补证。
+- B01 基线已提交并打标签 `v0.0.1-b01`；B02 变更将在此基线上进行。
 
 ## 5. 下一步
 
-1. B00 已审批通过，按 B00 收尾动作提交基线并创建标签 `v0.0.0-b00`。
-2. 启动 B01：按 `docs/b00/07_B00-B19任务清单.md` 的 B01 任务建立 Monorepo 工程基础设施，检查环境/处理阻塞，并记录测试与验收证据。
-3. B01 范围仅限工程初始化、契约、开发/测试基础设施；不实现 B02 及后续客服业务功能。
+1. 按 B02-A — B02-H 顺序执行 B02：领域模型/ERD/契约 → 租户/RLS → 认证/会话 → 组织/成员 → 权限/数据范围 → 商家/店铺/授权 → 管理后台/审计 → 综合测试/安全/SCA/Docker/验收。
+2. B02 中新增 Merchant 领域前，先完成与 DDD/ADR 的影响分析与 ADR 修订，不覆盖历史设计。
+3. B02 验收前必须完成 Maven 全量 SCA（TD-002）；Python TestClient/httpx 警告按 TD-001 评估；远端 GitHub Actions 结果如实记录。
+4. B01 审批与收尾记录见 `docs/batches/B01/B01_APPROVAL_RECORD.md`；B00 `v0.0.0-b00` 标签保持不动。

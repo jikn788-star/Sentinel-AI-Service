@@ -1,0 +1,92 @@
+name: sentinel-ai-service-dev
+
+services:
+  postgres:
+    image: pgvector/pgvector:1.0.0-pg17
+    container_name: sentinel-b01-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-sentinel_ai}
+      POSTGRES_USER: ${POSTGRES_USER:-sentinel_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    ports:
+      - "127.0.0.1:${DB_HOST_PORT:-55432}:5432"
+    volumes:
+      - sentinel-pgdata:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4.12-alpine3.22
+    container_name: sentinel-b01-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-56379}:6379"
+    volumes:
+      - sentinel-redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+    restart: unless-stopped
+
+  business-api:
+    profiles: ["full"]
+    build:
+      context: ../../services/business-api
+      dockerfile: Dockerfile
+    container_name: sentinel-b01-business-api
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-sentinel_ai}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-sentinel_app}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+    ports:
+      - "127.0.0.1:${BUSINESS_HOST_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  ai-runtime:
+    profiles: ["full"]
+    build:
+      context: ../../services/ai-runtime
+      dockerfile: Dockerfile
+    container_name: sentinel-b01-ai-runtime
+    environment:
+      SENTINEL_AI_ENVIRONMENT: development
+    ports:
+      - "127.0.0.1:${AI_HOST_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  web:
+    profiles: ["full"]
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    container_name: sentinel-b01-web
+    ports:
+      - "127.0.0.1:${WEB_HOST_PORT:-4173}:80"
+    depends_on:
+      business-api:
+        condition: service_started
+      ai-runtime:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  sentinel-pgdata:
+    name: sentinel-ai-service-dev-pgdata
+  sentinel-redisdata:
+    name: sentinel-ai-service-dev-redisdata
